@@ -1,0 +1,8 @@
+{
+  "name": "good-capacitor-app",
+  "version": "1.0.0",
+  "description": "정상 테스트 픽스처 (거절위험 0건 경로 검증용)",
+  "dependencies": {
+    "@capacitor/core": "^6.0.0"
+  }
+}

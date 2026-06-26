@@ -1,0 +1,19 @@
+[
+  {
+    "id": "KR-LBS-SHINGO",
+    "pack": "kr-location",
+    "title": "위치 기반 서비스 → 위치정보사업 신고 의무 가능성",
+    "law": "위치정보의 보호 및 이용 등에 관한 법률 제9조",
+    "source_url": "https://www.law.go.kr/lsSc.do?menuId=1&query=위치정보의+보호+및+이용+등에+관한+법률",
+    "applies_when": {
+      "platform": ["android"],
+      "any_file_matches": [
+        { "pattern": "ACCESS_FINE_LOCATION|ACCESS_COARSE_LOCATION|ACCESS_BACKGROUND_LOCATION|play-services-location|@capacitor/geolocation|expo-location|react-native-maps|navigator\\.geolocation|getCurrentPosition" }
+      ]
+    },
+    "scope": "project",
+    "severity": "WARNING",
+    "message": "위치 정보를 수집/이용하는 서비스로 보입니다. 위치를 서버로 전송·저장한다면 출시 전 KMCC(구 방송통신위원회)에 위치기반서비스사업 신고/등록이 필요할 수 있습니다. Play도 글로벌 도구도 이 의무는 안 알려줍니다.",
+    "fix": "위치를 서버로 보낸다면 위치기반서비스사업 신고(등록) 여부를 확인하세요. 기기 내에서만 쓰면 대상이 아닐 수 있습니다."
+  }
+]

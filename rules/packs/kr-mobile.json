@@ -1,0 +1,39 @@
+[
+  {
+    "id": "KR-CAP-CAPTUREINPUT",
+    "pack": "kr-mobile",
+    "title": "Capacitor captureInput=true → 한글 입력 깨짐",
+    "law": "Capacitor 설정 / 한국어 IME 호환",
+    "source_url": "https://capacitorjs.com/docs/config",
+    "applies_when": {
+      "platform": ["android"],
+      "any_file_matches": [
+        { "pattern": "captureInput\\s*[:=]\\s*true", "in": "capacitor.config.*" }
+      ]
+    },
+    "scope": "project",
+    "severity": "WARNING",
+    "message": "captureInput가 켜져 있으면 한글 조합 중 글자가 안 보이고 키보드가 영문 QWERTY로 떨어집니다. 한국 사용자 입력이 사실상 깨집니다.",
+    "fix": "capacitor.config에서 android.captureInput를 제거하거나 false로 두세요."
+  },
+  {
+    "id": "KR-MAPS-KEY",
+    "pack": "kr-mobile",
+    "title": "Google Maps 사용 + AndroidManifest API 키 누락 → 실행 크래시",
+    "law": "Maps SDK 설정 / 비정상 종료 거절",
+    "source_url": "https://developers.google.com/maps/documentation/android-sdk/config",
+    "applies_when": {
+      "platform": ["android"],
+      "any_file_matches": [
+        { "pattern": "play-services-maps|@capacitor/google-maps|react-native-maps|google_maps_flutter|com\\.google\\.android\\.gms\\.maps" }
+      ],
+      "and_no_file_matches": [
+        { "pattern": "com\\.google\\.android\\.geo\\.API_KEY", "in": "AndroidManifest.xml" }
+      ]
+    },
+    "scope": "project",
+    "severity": "BLOCKER",
+    "message": "지도 SDK를 쓰는데 AndroidManifest에 com.google.android.geo.API_KEY meta-data가 없습니다. 지도 화면 진입 시 즉시 크래시 → '비정상 종료' 거절로 이어집니다.",
+    "fix": "<application> 안에 <meta-data android:name=\"com.google.android.geo.API_KEY\" android:value=\"...\"/> 를 추가하세요."
+  }
+]

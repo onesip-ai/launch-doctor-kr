@@ -1,0 +1,12 @@
+# 내부 기획/전략 문서 — 절대 공개 금지 (push X)
+DESIGN.md
+*.internal.md
+notes/
+_internal/
+
+# Node
+node_modules/
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{
+  "name": "onesip-ai",
+  "owner": { "name": "onesip-ai" },
+  "description": "onesip 오픈소스. 한국 AI 빌더·마케터용 실용 스킬",
+  "plugins": [
+    {
+      "name": "launch-doctor-kr",
+      "source": ".",
+      "description": "한국 앱 출시 전 Play 심사 거절 위험 1차 진단기",
+      "keywords": ["korea", "play-store", "compliance", "preflight"]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "KR-PIPA-POLICY",
+    "pack": "kr-pipa",
+    "title": "개인정보 수집 신호 + 개인정보처리방침 미발견",
+    "law": "개인정보 보호법 제30조",
+    "source_url": "https://www.privacy.go.kr",
+    "applies_when": {
+      "platform": ["android"],
+      "any_file_matches": [
+        { "pattern": "com\\.kakao\\.sdk|com\\.navercorp\\.nid|firebase-auth|GoogleSignIn|signInWith|firebase-analytics|play-services-ads|appsflyer|com\\.facebook|amplitude|READ_CONTACTS|READ_PHONE_STATE" }
+      ],
+      "and_no_file_matches": [
+        { "pattern": "개인정보\\s*처리방침|privacy[_-]?policy|privacyPolicy|처리방침" }
+      ]
+    },
+    "scope": "project",
+    "severity": "WARNING",
+    "message": "개인정보를 수집/처리하는 신호(로그인·분석·광고·민감권한)는 있는데 프로젝트에서 '개인정보처리방침' 참조를 못 찾았습니다. 한국은 소상공인 예외 없이 처리방침 수립·공개가 의무입니다.",
+    "fix": "개인정보처리방침을 작성해 앱 내(설정/약관)와 스토어 등록정보에 연결하세요. 이미 스토어 리스팅에만 있다면 무시 가능합니다."
+  }
+]

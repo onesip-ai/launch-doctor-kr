@@ -1,0 +1,9 @@
+{
+  "name": "launch-doctor-kr",
+  "description": "한국 앱 출시 전 Google Play 심사 거절 위험을 1차 진단 (한글 입력 버그·지도 크래시·AI기본법 §31·위치정보 신고·개인정보처리방침·targetSdk)",
+  "version": "0.1.0",
+  "author": { "name": "onesip" },
+  "homepage": "https://onesip.ai",
+  "license": "MIT",
+  "keywords": ["korea", "play-store", "compliance", "capacitor", "app-launch", "preflight", "ai기본법", "onesip"]
+}

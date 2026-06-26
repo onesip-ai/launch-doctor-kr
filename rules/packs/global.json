@@ -1,0 +1,36 @@
+[
+  {
+    "id": "GEN-TARGETSDK",
+    "pack": "global",
+    "title": "targetSdk가 Play 최소 요건 미만",
+    "law": "Google Play 대상 API 수준 정책",
+    "source_url": "https://support.google.com/googleplay/android-developer/answer/11926878",
+    "applies_when": {
+      "platform": ["android"],
+      "any_file_matches": [
+        { "pattern": "(targetSdkVersion|targetSdk)\\s*[=: ]\\s*[\"']?(1[0-9]|2[0-9]|3[0-4])\\b", "in": "*.gradle*" }
+      ]
+    },
+    "scope": "project",
+    "severity": "BLOCKER",
+    "message": "targetSdk가 35 미만입니다. 신규 앱·업데이트는 최소 API 35(2026-08-31부터 36)를 타깃해야 업로드됩니다.",
+    "fix": "build.gradle의 targetSdk를 35 이상(가능하면 36)으로 올리세요."
+  },
+  {
+    "id": "GEN-DEBUGGABLE",
+    "pack": "global",
+    "title": "릴리스 매니페스트에 android:debuggable=\"true\"",
+    "law": "Google Play 업로드 차단 항목",
+    "source_url": "https://developer.android.com/privacy-and-security/risks/android-debuggable",
+    "applies_when": {
+      "platform": ["android"],
+      "any_file_matches": [
+        { "pattern": "android:debuggable\\s*=\\s*[\"']true[\"']", "in": "AndroidManifest.xml" }
+      ]
+    },
+    "scope": "project",
+    "severity": "BLOCKER",
+    "message": "디버그 가능 플래그가 켜져 있으면 Play가 업로드를 거부합니다.",
+    "fix": "AndroidManifest에서 android:debuggable=\"true\"를 제거하세요. 릴리스 빌드는 기본 false입니다."
+  }
+]
